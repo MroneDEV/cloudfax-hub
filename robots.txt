@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mronedev.github.io/cloudfax-hub/sitemap_index.xml
-Sitemap: https://mronedev.github.io/cloudfax-hub/sitemap_0.xml
-Sitemap: https://mronedev.github.io/cloudfax-hub/sitemap_1.xml
+Sitemap: https://mronedev.github.io/cloudfax-hub/sitemap.xml

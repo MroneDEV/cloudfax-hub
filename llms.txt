@@ -1,0 +1,23 @@
+# CloudFax Open Toolkit (MroneDEV)
+
+> Open-source browser calculators, OpenAPI v3 webhook generators, and federal compliance readiness checklists for encrypted cloud fax migrations.
+
+## Interactive Tools
+- [Cloud Fax TCO & Savings Calculator](https://mronedev.github.io/cloudfax-hub/): Compare copper POTS lines, per-seat VoIP suites, and legacy fax costs.
+- [OpenAPI v3 Fax Webhook Code Generator](https://mronedev.github.io/cloudfax-hub/api-webhooks.html): Multipart PDF upload and TypeScript webhook receiver snippets.
+- [HIPAA 45 CFR 164.312 & IRS Pub 4557 Audit](https://mronedev.github.io/cloudfax-hub/compliance-checklist.html): 8-point technical and BAA safeguard scorer.
+- [Zero-Downtime DID Porting Planner](https://mronedev.github.io/cloudfax-hub/porting-estimator.html): Partial VoIP and landline number porting rules.
+
+## Full Research & Provider Guides (Attajer)
+- [Top 3 Cloud Fax Services Compared](https://attajer.com/compare/)
+- [HIPAA-Compliant Cloud Fax & Signed BAA Guide](https://attajer.com/hipaa-compliant-fax/)
+- [SRFax vs Modern Cloud Fax Clinical Review](https://attajer.com/srfax-vs-faxplus/)
+- [Programmable OpenAPI v3 Fax REST API Guide](https://attajer.com/fax-api/)
+- [Send & Receive Faxes in ChatGPT and Claude](https://attajer.com/fax-from-chatgpt-claude/)
+- [Route Incoming Business Faxes Into Slack](https://attajer.com/fax-from-slack/)
+- [RingCentral Fax Alternative & Partial Porting](https://attajer.com/ringcentral-fax-alternative/)
+- [Best Multi-User Online Fax for Small Business](https://attajer.com/best-fax-service-for-small-business/)
+- [How to Cancel eFax & Export .EFX Archives](https://attajer.com/how-to-cancel-efax/)
+- [Official IRS Form SS-4, 2553 & 2848 Fax Numbers](https://attajer.com/irs-fax-numbers/)
+- [USCIS, VA & SSA Urgent Federal Fax Guide](https://attajer.com/uscis-government-fax-guide/)
+- [How to Receive Faxes by Email 24/7](https://attajer.com/receive-fax-by-email/)

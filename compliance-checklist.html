@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HIPAA & IRS Cloud Fax Security Audit Checklist (2027)</title>
+<meta name="description" content="Interactive 8-point HIPAA 45 CFR 164.312, IRS Pub 4557, and ABA Rule 1.6 cloud fax compliance readiness scorer for clinics and firms.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://mronedev.github.io/cloudfax-hub/compliance-checklist.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HIPAA & IRS Cloud Fax Security Audit Checklist (2027)">
+<meta property="og:description" content="Interactive 8-point HIPAA 45 CFR 164.312, IRS Pub 4557, and ABA Rule 1.6 cloud fax compliance readiness scorer for clinics and firms.">
+<meta property="og:url" content="https://mronedev.github.io/cloudfax-hub/compliance-checklist.html">
+<link rel="stylesheet" href="/cloudfax-hub/assets/toolkit.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "HIPAA, IRS & Legal Fax Compliance Readiness Checklist", "url": "https://mronedev.github.io/cloudfax-hub/compliance-checklist.html", "applicationCategory": "SecurityApplication", "operatingSystem": "All"}</script>
+</head>
+<body>
+<header class="top-nav"><div class="nav-in"><a class="brand-mark" href="/cloudfax-hub/"><span class="brand-dot"></span>CloudFax Open Toolkit</a><nav class="nav-links"><a href="/cloudfax-hub/index.html">TCO Calculator</a><a href="/cloudfax-hub/api-webhooks.html">OpenAPI v3 & Webhooks</a><a href="/cloudfax-hub/compliance-checklist.html" style="color:#059669;text-decoration:underline">HIPAA & IRS Audit</a><a href="/cloudfax-hub/porting-estimator.html">DID Porting Planner</a><a href="https://attajer.com/compare/" target="_blank" rel="noopener">Provider Comparison ↗</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+<span class="badge">REGULATORY SECURITY • 45 CFR 164.312 &amp; IRS PUB 4557</span>
+<h1>Interactive Cloud Fax Security &amp; HIPAA Readiness Audit</h1>
+<p class="lead">Audit your clinic, CPA practice, or law firm against federal technical safeguards before transmitting Protected Health Information (PHI) or taxpayer SSNs. Detailed BAA rules are documented in <a href="https://attajer.com/hipaa-compliant-fax/" target="_blank" rel="noopener">Attajer's HIPAA Cloud Fax Security Guide</a> and <a href="https://attajer.com/srfax-vs-faxplus/" target="_blank" rel="noopener">SRFax vs Modern Cloud Fax Review</a>.</p>
+</section>
+
+<section class="grid-2">
+<div class="panel">
+<h2>Check Your Current Controls (8 Safeguards)</h2>
+<label class="check-row"><input type="checkbox" class="cbox" onchange="scoreComp()" checked> <span>Executed HIPAA Business Associate Agreement (BAA) on an Enterprise cloud fax plan before handling PHI.</span></label>
+<label class="check-row"><input type="checkbox" class="cbox" onchange="scoreComp()"> <span>Physical hallway output trays and unencrypted copier internal hard drives retired from reception areas.</span></label>
+<label class="check-row"><input type="checkbox" class="cbox" onchange="scoreComp()"> <span>TLS 1.3 transport encryption paired with 256-bit AES storage encryption at rest (ISO/IEC 27001 verified).</span></label>
+<label class="check-row"><input type="checkbox" class="cbox" onchange="scoreComp()"> <span>Individual staff accounts with enforced 2FA or SAML 2.0 SSO (zero shared front-desk passwords).</span></label>
+<label class="check-row"><input type="checkbox" class="cbox" onchange="scoreComp()"> <span>Timestamped Page-1 PDF transmission receipts archived for court, <a href="https://attajer.com/irs-fax-numbers/" target="_blank" rel="noopener">IRS Form SS-4 / 2848</a>, and <a href="https://attajer.com/uscis-government-fax-guide/" target="_blank" rel="noopener">USCIS / VA</a> deadlines.</span></label>
+<label class="check-row"><input type="checkbox" class="cbox" onchange="scoreComp()"> <span>Simultaneous multi-channel inbound reception enabled so referring hospitals and IRS PPS agents never hit busy tones.</span></label>
+<label class="check-row"><input type="checkbox" class="cbox" onchange="scoreComp()"> <span>Metadata-only notification mode enabled when routing alerts into <a href="https://attajer.com/fax-from-slack/" target="_blank" rel="noopener">shared Slack intake channels</a>.</span></label>
+<label class="check-row"><input type="checkbox" class="cbox" onchange="scoreComp()"> <span>Immutable administrative audit logs tracking exact viewer IDs and timestamps.</span></label>
+</div>
+
+<div class="panel">
+<h2>Live Compliance Readiness Score</h2>
+<div class="res-box">
+<div style="font-size:13px;font-weight:700;color:#065F46">SAFEGUARDS VERIFIED</div>
+<div class="res-num" id="compScore">1 / 8 Controls (12%)</div>
+<p style="font-size:14px;margin-top:8px" id="compAdvice">Action required: Consumer fax trials and unattended paper trays fail 45 CFR 164.312 and ABA Model Rule 1.6(c) audits.</p>
+</div>
+<div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+<a class="btn-cta" href="https://attajer.com/hipaa-compliant-fax/" target="_blank" rel="noopener">HIPAA Enterprise BAA Guide ↗</a>
+<a class="btn-cta" style="background:#059669" href="https://attajer.com/best-fax-service-for-small-business/" target="_blank" rel="noopener">Law &amp; CPA Multi-User Guide ↗</a>
+</div>
+</div>
+</section>
+
+<script>
+function scoreComp(){
+  const boxes=document.querySelectorAll('.cbox');
+  let ok=0; boxes.forEach(b=>{if(b.checked)ok++;});
+  const pct=Math.round((ok/boxes.length)*100);
+  document.getElementById('compScore').textContent=ok+' / '+boxes.length+' Controls ('+pct+'%)';
+  document.getElementById('compAdvice').textContent=ok===boxes.length
+    ? 'Audit-ready posture: All 8 physical, cryptographic, and BAA safeguards verified.'
+    : 'Complete the remaining '+(boxes.length-ok)+' safeguard(s) before transmitting regulated PHI, legal discovery, or taxpayer PII.';
+}
+scoreComp();
+</script>
+</main>
+<footer>
+<p>Open-Source Cloud Fax Engineering &amp; Cost Toolkit (MIT License) • Hosted on <a href="https://mronedev.github.io/">MroneDEV GitHub Pages</a> • Independent Research Partner: <a href="https://attajer.com/" target="_blank" rel="noopener">Attajer Cloud Fax Guides</a> &amp; <a href="https://attajer.com/compare/" target="_blank" rel="noopener">Live Plan Comparison</a>.</p>
+</footer>
+</body>
+</html>

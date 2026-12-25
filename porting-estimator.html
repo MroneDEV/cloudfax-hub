@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zero-Downtime Fax Number Porting Planner | Cloud Toolkit</title>
+<meta name="description" content="Plan a zero-downtime 10-digit or toll-free fax DID port out of copper landlines, RingCentral VoIP seats, or legacy eFax accounts.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://mronedev.github.io/cloudfax-hub/porting-estimator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zero-Downtime Fax Number Porting Planner | Cloud Toolkit">
+<meta property="og:description" content="Plan a zero-downtime 10-digit or toll-free fax DID port out of copper landlines, RingCentral VoIP seats, or legacy eFax accounts.">
+<meta property="og:url" content="https://mronedev.github.io/cloudfax-hub/porting-estimator.html">
+<link rel="stylesheet" href="/cloudfax-hub/assets/toolkit.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to Port a Business Fax Number Out of Copper Landlines, RingCentral, or eFax With Zero Downtime", "url": "https://mronedev.github.io/cloudfax-hub/porting-estimator.html"}</script>
+</head>
+<body>
+<header class="top-nav"><div class="nav-in"><a class="brand-mark" href="/cloudfax-hub/"><span class="brand-dot"></span>CloudFax Open Toolkit</a><nav class="nav-links"><a href="/cloudfax-hub/index.html">TCO Calculator</a><a href="/cloudfax-hub/api-webhooks.html">OpenAPI v3 & Webhooks</a><a href="/cloudfax-hub/compliance-checklist.html">HIPAA & IRS Audit</a><a href="/cloudfax-hub/porting-estimator.html" style="color:#059669;text-decoration:underline">DID Porting Planner</a><a href="https://attajer.com/compare/" target="_blank" rel="noopener">Provider Comparison ↗</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+<span class="badge">FCC LOCAL NUMBER PORTABILITY • ZERO CUTOVER DOWNTIME</span>
+<h1>Fax Number Porting &amp; Legacy Carrier Exit Planner</h1>
+<p class="lead">Prepare a zero-downtime transfer of your existing 10-digit local or toll-free (800) fax DID out of AT&amp;T/Verizon copper lines, per-seat VoIP suites, or legacy eFax accounts. Detailed carrier guides: <a href="https://attajer.com/ringcentral-fax-alternative/" target="_blank" rel="noopener">RingCentral Partial Fax Porting</a> and <a href="https://attajer.com/how-to-cancel-efax/" target="_blank" rel="noopener">How to Cancel eFax &amp; Export .EFX Files</a>.</p>
+</section>
+
+<section class="grid-2">
+<div class="panel">
+<h2>Select Your Current Carrier Type</h2>
+<div class="field">
+<label for="srcType">Current Fax Carrier</label>
+<select id="srcType" onchange="updPort()">
+<option value="pots">Analog Copper POTS Landline (AT&amp;T, Verizon, Comcast, Spectrum)</option>
+<option value="rc">Per-Seat VoIP Bundle (RingCentral, Nextiva, 8x8)</option>
+<option value="efax">Legacy Online Fax Account ($18.99/mo eFax / Proprietary .EFX)</option>
+<option value="new">No Existing Number - Need a Brand-New 24/7 Local Fax Line</option>
+</select>
+</div>
+<div class="res-box" id="portOut"></div>
+</div>
+
+<div class="panel">
+<h2>Golden Rules for Zero Lost Faxes</h2>
+<ul style="margin-left:18px;font-size:14.5px;display:flex;flex-direction:column;gap:10px">
+<li><strong>Rule 1 - Never Cancel First:</strong> Keep your existing carrier account active while submitting your Letter of Authorization (LOA). Disconnected numbers cannot be ported.</li>
+<li><strong>Rule 2 - Match Exact CSR Details:</strong> Your Billing Telephone Number (BTN), service street address, and authorized signer must match your most recent carrier invoice character for character.</li>
+<li><strong>Rule 3 - Pick the Correct Porting Tier:</strong> US/local number porting and toll-free 800 numbers start on <strong>Premium ($13.99/mo billed annually, 500 pages/mo)</strong> or <strong>Business ($27.99/mo annual for up to 5 team users)</strong>. Compare all tiers at <a href="https://attajer.com/compare/" target="_blank" rel="noopener">Attajer.com/compare</a>.</li>
+<li><strong>Rule 4 - Convert Proprietary Archives First:</strong> Export any historical <code>.efx</code> files to standard <code>.PDF</code> before closing legacy portals.</li>
+</ul>
+</div>
+</section>
+
+<script>
+function updPort(){
+  const v=document.getElementById('srcType').value;
+  const el=document.getElementById('portOut');
+  if(v==='pots'){
+    el.innerHTML='<strong>Copper POTS Cutover Window: 2 to 5 Business Days</strong><p style="font-size:14px;margin-top:6px">Upload your latest carrier PDF bill with the LOA on Premium ($13.99/mo annual) or Business ($27.99/mo annual). Your physical machine continues receiving faxes until the exact minute NPAC routing switches to your encrypted email inbox.</p><a class="btn-cta" href="https://attajer.com/best-fax-service-for-small-business/" target="_blank" rel="noopener">Office Migration Guide ↗</a>';
+  } else if(v==='rc'){
+    el.innerHTML='<strong>Partial VoIP DID Port: 2 to 4 Business Days</strong><p style="font-size:14px;margin-top:6px">List ONLY your 10-digit fax DID on the LOA so main voice extensions remain untouched, then trim unused $35+/user seats once cutover confirms.</p><a class="btn-cta" href="https://attajer.com/ringcentral-fax-alternative/" target="_blank" rel="noopener">RingCentral Exit Checklist ↗</a>';
+  } else if(v==='efax'){
+    el.innerHTML='<strong>eFax DID Port + .EFX Archive Export: 1 to 3 Business Days</strong><p style="font-size:14px;margin-top:6px">Batch-export stored messages as PDF first, submit the port on Premium ($13.99/mo annual), and cancel legacy billing only after cutover confirmation arrives.</p><a class="btn-cta" href="https://attajer.com/how-to-cancel-efax/" target="_blank" rel="noopener">Cancel eFax Safely ↗</a>';
+  } else {
+    el.innerHTML='<strong>Instant Provisioning: 60 Seconds (Zero Porting Wait)</strong><p style="font-size:14px;margin-top:6px">Pick any local US, Canadian, UK, or European area code on Basic ($6.99/mo billed annually, 200 pages/mo) and receive incoming PDFs 24/7 in Gmail or Outlook immediately.</p><a class="btn-cta" href="https://attajer.com/receive-fax-by-email/" target="_blank" rel="noopener">24/7 Email Fax Setup ↗</a>';
+  }
+}
+updPort();
+</script>
+</main>
+<footer>
+<p>Open-Source Cloud Fax Engineering &amp; Cost Toolkit (MIT License) • Hosted on <a href="https://mronedev.github.io/">MroneDEV GitHub Pages</a> • Independent Research Partner: <a href="https://attajer.com/" target="_blank" rel="noopener">Attajer Cloud Fax Guides</a> &amp; <a href="https://attajer.com/compare/" target="_blank" rel="noopener">Live Plan Comparison</a>.</p>
+</footer>
+</body>
+</html>

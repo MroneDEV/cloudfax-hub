@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fax REST API & Webhook Code Generator | OpenAPI v3</title>
+<meta name="description" content="Generate ready-to-run OpenAPI v3 curl and TypeScript webhook handlers for programmable PSTN cloud fax pipelines after Twilio Fax.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://mronedev.github.io/cloudfax-hub/api-webhooks.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fax REST API & Webhook Code Generator | OpenAPI v3">
+<meta property="og:description" content="Generate ready-to-run OpenAPI v3 curl and TypeScript webhook handlers for programmable PSTN cloud fax pipelines after Twilio Fax.">
+<meta property="og:url" content="https://mronedev.github.io/cloudfax-hub/api-webhooks.html">
+<link rel="stylesheet" href="/cloudfax-hub/assets/toolkit.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "OpenAPI v3 Programmable Fax Webhook & REST API Code Generator", "url": "https://mronedev.github.io/cloudfax-hub/api-webhooks.html", "description": "Generate curl, TypeScript Express, and Python FastAPI code for multipart PDF fax staging, E.164 queuing, and webhook callbacks."}</script>
+</head>
+<body>
+<header class="top-nav"><div class="nav-in"><a class="brand-mark" href="/cloudfax-hub/"><span class="brand-dot"></span>CloudFax Open Toolkit</a><nav class="nav-links"><a href="/cloudfax-hub/index.html">TCO Calculator</a><a href="/cloudfax-hub/api-webhooks.html" style="color:#059669;text-decoration:underline">OpenAPI v3 & Webhooks</a><a href="/cloudfax-hub/compliance-checklist.html">HIPAA & IRS Audit</a><a href="/cloudfax-hub/porting-estimator.html">DID Porting Planner</a><a href="https://attajer.com/compare/" target="_blank" rel="noopener">Provider Comparison ↗</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+<span class="badge">DEVELOPER REFERENCE • OPENAPI V3 &amp; MCP</span>
+<h1>Programmable Fax REST API &amp; Webhook Code Generator</h1>
+<p class="lead">Generate clean starter snippets for staging multipart PDF files, queuing E.164 PSTN transmissions, and handling asynchronous JSON delivery webhooks. For complete throughput specs and Enterprise tier details, read the <a href="https://attajer.com/fax-api/" target="_blank" rel="noopener">Programmable Fax REST API Guide on Attajer</a>.</p>
+</section>
+
+<section class="grid-2">
+<div class="panel">
+<h2>Configure Endpoint Parameters</h2>
+<div class="field"><label for="fromNum">Provisioned Sender Fax DID (E.164)</label><input type="text" id="fromNum" value="+14155550199" oninput="genApi()"></div>
+<div class="field"><label for="toNum">Recipient Fax Number (E.164)</label><input type="text" id="toNum" value="+18558877734" oninput="genApi()"></div>
+<div class="field"><label for="hookPath">Your HTTPS Webhook Route</label><input type="text" id="hookPath" value="/webhooks/fax-events" oninput="genApi()"></div>
+<p style="font-size:13.5px;color:#475569;margin-top:12px">Note: Programmatic REST API v3 endpoints and signed HIPAA BAA coverage require an active Enterprise workspace. Non-developer AI automation is also available on all paid tiers ($6.99/mo+ annual) via the <a href="https://attajer.com/fax-from-chatgpt-claude/" target="_blank" rel="noopener">Official Claude &amp; ChatGPT Fax Connector</a>.</p>
+<a class="btn-cta" href="https://attajer.com/fax-api/" target="_blank" rel="noopener">Full OpenAPI v3 Provider Comparison ↗</a>
+</div>
+
+<div class="panel">
+<h2>Generated 2-Step Outbound cURL &amp; Express Webhook</h2>
+<pre id="codeOut"></pre>
+</div>
+</section>
+
+<script>
+function genApi(){
+  const f=document.getElementById('fromNum').value.trim()||'+14155550199';
+  const t=document.getElementById('toNum').value.trim()||'+18558877734';
+  const h=document.getElementById('hookPath').value.trim()||'/webhooks/fax-events';
+  document.getElementById('codeOut').textContent=
+`# 1. Stage PDF binary in encrypted transient storage
+curl -sS -X POST "https://restapi.fax.plus/v3/accounts/self/files" \
+  -H "Authorization: Bearer $FAXPLUS_PAT" \
+  -F "fax_file=@./document.pdf;type=application/pdf"
+
+# 2. Queue outbound PSTN transmission with busy-signal retries
+curl -sS -X POST "https://restapi.fax.plus/v3/accounts/self/outbox" \
+  -H "Authorization: Bearer $FAXPLUS_PAT" \
+  -H "Content-Type: application/json" \
+  -d '{"from":"${f}","to":["${t}"],"files":["/storage/transient/doc.pdf"],"return_ids":true}'
+
+// 3. Express / TypeScript asynchronous webhook receiver
+app.post("${h}", (req, res) => {
+  const { hook, data } = req.body;
+  res.status(200).json({ ok: true });
+  if (hook?.event === "fax.received") {
+    console.log("Inbound PDF:", data.id, data.from, "->", data.to);
+  }
+});`;
+}
+genApi();
+</script>
+</main>
+<footer>
+<p>Open-Source Cloud Fax Engineering &amp; Cost Toolkit (MIT License) • Hosted on <a href="https://mronedev.github.io/">MroneDEV GitHub Pages</a> • Independent Research Partner: <a href="https://attajer.com/" target="_blank" rel="noopener">Attajer Cloud Fax Guides</a> &amp; <a href="https://attajer.com/compare/" target="_blank" rel="noopener">Live Plan Comparison</a>.</p>
+</footer>
+</body>
+</html>
